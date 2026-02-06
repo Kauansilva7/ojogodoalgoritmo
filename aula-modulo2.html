@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 2: Monetização e Escala - TikViral</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .lesson-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar glass-effect">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="LOGO/LOGO OFICIAL.png" alt="TikViral Logo" class="logo-img">
+            </a>
+            <div class="mobile-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="finfuture.html">Voltar para Área de Membros</a></li>
+                <li><a href="finfuture.html">Teste</a></li>
+                <li><a href="#contact">Suporte</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu">
+        <div class="close-menu"><i class="fa-solid fa-xmark"></i></div>
+        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="finfuture.html"><i class="fa-solid fa-user-graduate"></i> Área de Membros</a>
+        <a href="finfuture.html"><i class="fa-solid fa-flask"></i> Teste</a>
+        <a href="#contact"><i class="fa-solid fa-headset"></i> Suporte</a>
+    </div>
+
+    <!-- Content -->
+    <section class="section-padding" style="padding-top: 120px; min-height: 100vh;">
+        <div class="container">
+            <a href="finfuture.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+
+            <div class="lesson-header fade-up">
+                <span class="badge">Módulo 2</span>
+                <h1>Aula Especial: <span class="gradient-text">Monetização de Alto Nível</span></h1>
+                <p>Descubra as estratégias mais lucrativas para transformar sua audiência em faturamento real e
+                    constante.</p>
+            </div>
+
+            <div class="video-wrapper fade-up" style="max-width: 900px; margin: 0 auto;">
+                <div class="video-container">
+                    <iframe src="https://www.youtube-nocookie.com/embed/ECGrkAreZvs?si=o0sX-CQ0yyf_0XqO"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: var(--text-muted);">
+                    Não consegue ver o vídeo? <a href="https://youtu.be/ECGrkAreZvs" target="_blank"
+                        style="color: var(--primary); text-decoration: underline;">Clique aqui para assistir no
+                        YouTube</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <i class="fa-brands fa-tiktok"></i> TikViral
+            </div>
+            <div class="footer-links">
+                <a href="#">Suporte ao Aluno</a>
+                <a href="#">Comunidade VIP</a>
+                <a href="finfuture.html">Área de Membros</a>
+            </div>
+            <div class="copyright text-center">
+                &copy; 2026 TikViral. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
