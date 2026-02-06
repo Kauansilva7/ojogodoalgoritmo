@@ -111,27 +111,64 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Modules Slider Scroll Logic ---
     const slider = document.getElementById('modules-slider');
     const nextBtn = document.getElementById('slider-next');
+    const prevBtn = document.getElementById('slider-prev');
 
-    if (slider && nextBtn) {
-        nextBtn.addEventListener('click', () => {
-            const cardWidth = slider.querySelector('.module-card').offsetWidth + 20; // width + gap
+    if (slider) {
+        // Função para atualizar visibilidade das setas
+        const updateArrows = () => {
+            if (prevBtn) {
+                const isAtStart = slider.scrollLeft <= 5;
+                prevBtn.style.opacity = isAtStart ? '0' : '1';
+                prevBtn.style.visibility = isAtStart ? 'hidden' : 'visible';
+                prevBtn.style.pointerEvents = isAtStart ? 'none' : 'auto';
+            }
+            if (nextBtn) {
+                const isAtEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 5;
+                nextBtn.style.opacity = isAtEnd ? '0' : '1';
+                nextBtn.style.visibility = isAtEnd ? 'hidden' : 'visible';
+                nextBtn.style.pointerEvents = isAtEnd ? 'none' : 'auto';
+            }
+        };
+
+        // Função comum para scroll (Rola o conteúdo visível ou um valor fixo de impacto)
+        const doScroll = (direction) => {
+            const isMobile = window.innerWidth <= 768;
+            const scrollAmount = isMobile ? slider.clientWidth * 0.9 : slider.clientWidth * 0.8;
             slider.scrollBy({
-                left: cardWidth,
+                left: direction === 'next' ? scrollAmount : -scrollAmount,
                 behavior: 'smooth'
             });
-        });
+        };
 
-        // Loop scroll or hide arrow when reached end
-        slider.addEventListener('scroll', () => {
-            const maxScrollLeft = slider.scrollWidth - slider.clientWidth;
-            if (slider.scrollLeft >= maxScrollLeft - 5) {
-                // If at the end, jump to start (optional) or just hide
-                // nextBtn.style.opacity = '0.3';
-                // nextBtn.style.pointerEvents = 'none';
-            } else {
-                // nextBtn.style.opacity = '1';
-                // nextBtn.style.pointerEvents = 'auto';
+        if (nextBtn) {
+            nextBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                doScroll('next');
+            });
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                doScroll('prev');
+            });
+        }
+
+        // Listener de scroll para as setas
+        slider.addEventListener('scroll', updateArrows);
+
+        // Inicializar visibilidade
+        updateArrows();
+
+        // Wheel scroll improvement (opcional, mas mantido)
+        slider.addEventListener('wheel', (evt) => {
+            if (Math.abs(evt.deltaY) > Math.abs(evt.deltaX)) {
+                evt.preventDefault();
+                slider.scrollLeft += evt.deltaY;
             }
-        });
+        }, { passive: false });
+
+        // Atualizar no redimensionamento da janela
+        window.addEventListener('resize', updateArrows);
     }
 });
